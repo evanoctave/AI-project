@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pkl
+sentiment_analysis_results.png
+streamlit_app.py
