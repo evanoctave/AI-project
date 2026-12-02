@@ -21,10 +21,28 @@ from wordcloud import WordCloud
 import warnings
 warnings.filterwarnings('ignore')
 
+NLTK_RESOURCES = {
+    "punkt_tab": "tokenizers/punkt_tab",
+    "punkt": "tokenizers/punkt",
+    "stopwords": "corpora/stopwords",
+    "wordnet": "corpora/wordnet",
+}
+
+
+def ensure_nltk_data():
+    """Download any missing NLTK data so a fresh install doesn't crash with LookupError."""
+    for name, path in NLTK_RESOURCES.items():
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            nltk.download(name, quiet=True)
+
+
 class SentimentAnalyzer:
     """Complete Sentiment Analysis System"""
     
     def __init__(self):
+        ensure_nltk_data()
         self.vectorizer = None
         self.model = None
         self.lemmatizer = WordNetLemmatizer()

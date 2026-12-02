@@ -264,3 +264,14 @@ License & credits
 This project is open source — feel free to adapt and extend. Add your preferred license (e.g., MIT) in a LICENSE file.
 
 Special thanks to the open-source libraries used: scikit-learn, pandas, numpy, nltk, matplotlib, seaborn, plotly, wordcloud, and Streamlit.
+
+## Run
+
+```sh
+pip install -r requirements.txt
+python app.py          # trains, saves sentiment_model.pkl, writes the charts
+streamlit run lit.py   # web UI
+python -m pytest -q    # tests
+```
+
+NLTK data (punkt_tab, stopwords, wordnet) downloads automatically on first run.
