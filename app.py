@@ -331,7 +331,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
-from sentiment_analyzer import SentimentAnalyzer
+from app import SentimentAnalyzer
 import pickle
 
 # Page configuration
